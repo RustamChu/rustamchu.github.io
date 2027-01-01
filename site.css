@@ -19,7 +19,7 @@ p{margin:0;max-width:64ch}a{color:inherit;text-underline-offset:4px}
 nav.top{position:sticky;top:0;z-index:9;background:var(--deep);border-bottom:1px solid var(--line)}
 nav.top .in{display:flex;align-items:center;gap:8px 22px;min-height:60px;overflow-x:auto;scrollbar-width:none}
 nav.top a{flex:none;text-decoration:none;white-space:nowrap;padding:12px 0}nav.top a:hover{text-decoration:underline}
-nav.top .home,nav.top .name{font-family:Pix,sans-serif;font-size:17px}nav.top .home{display:flex;align-items:center}.tamga{height:22px;width:auto;flex:none;margin-right:9px}nav.top .home i{font-style:normal;color:#4de3e3}nav.top .home::after{content:'/';color:var(--dim);margin-left:16px;display:inline-block}nav.top .home{margin-right:-6px}nav.top .name{margin-right:auto}
+nav.top .home,nav.top .name{font-family:Pix,sans-serif;font-size:17px}nav.top .home{display:flex;align-items:center}.tamga{height:36px;width:auto;flex:none;margin:-4px 8px -4px 0}nav.top .home i{font-style:normal;color:#4de3e3}nav.top .home::after{content:'/';color:var(--dim);margin-left:16px;display:inline-block}nav.top .home{margin-right:-6px}nav.top .name{margin-right:auto}
 footer{background:var(--deep);padding:36px 0 44px;color:var(--dim);font-size:15px}footer p+p{margin-top:8px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 /* общее для страниц игры */
@@ -35,4 +35,4 @@ footer{background:var(--deep);padding:36px 0 44px;color:var(--dim);font-size:15p
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}.stackv{display:grid;gap:18px;align-content:start;justify-items:start}
 nav.top a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--clay)}
 @media(max-width:760px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav.top .in{flex-wrap:wrap;gap:0 18px;overflow:visible;padding-block:8px 4px}nav.top .home,nav.top .name{font-size:15px}nav.top .home{font-size:0}nav.top .home::after{font-size:15px}.tamga{height:24px;margin-right:0}nav.top .home::after{margin-left:12px}nav.top .home{margin-right:-8px}nav.top .name{flex:1 0 75%;margin:0}nav.top a{padding-block:10px}}
+@media(max-width:600px){nav.top .in{flex-wrap:wrap;gap:0 18px;overflow:visible;padding-block:8px 4px}nav.top .home,nav.top .name{font-size:15px}nav.top .home{font-size:0}nav.top .home::after{font-size:15px}.tamga{height:34px;margin-right:0}nav.top .home::after{margin-left:12px}nav.top .home{margin-right:-8px}nav.top .name{flex:1 0 75%;margin:0}nav.top a{padding-block:10px}}

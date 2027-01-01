@@ -3,7 +3,7 @@
    - навигация (index): network-first — публикации видны сразу, офлайн отдаём кэш;
    - статика с этого origin: stale-while-revalidate — повторные заходы
      мгновенны и тихо обновляются в фоне. Версия кэша = штамп сборки. */
-const VERSION = "01.01-2026";
+const VERSION = "01.01-2121";
 const CACHE = "rustamchu-" + VERSION;
 
 self.addEventListener("install", e => {
