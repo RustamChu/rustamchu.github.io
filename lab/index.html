@@ -426,6 +426,43 @@ else if(!_p&&matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)doc
     .printhead span{display:block;font-family:var(--mono);font-size:9.5pt;color:#333;margin-top:4px}
   }
   .printhead{display:none}
+  /* ---------- ЖИЗНЬ МАСТЕРСКОЙ ---------- */
+  #gloom{position:fixed;inset:0;z-index:54;pointer-events:none;transition:opacity 1.6s;
+    background:radial-gradient(ellipse at 50% 42%,transparent 40%,rgba(0,0,0,.5))}
+  html[data-world="light"] #gloom,html[data-world="paper"] #gloom{background:radial-gradient(ellipse at 50% 42%,transparent 45%,rgba(20,24,40,.12))}
+  #wick,.beast{position:fixed;left:0;top:0;z-index:58;background:none;border:0;padding:6px;margin:0;cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent}
+  #wick canvas,.beast canvas,.shelf canvas{display:block;image-rendering:pixelated;pointer-events:none}
+  #wick canvas{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--gold) 60%,transparent))}
+  #wick:focus-visible,.beast:focus-visible,.spark:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:10px}
+  #say{position:fixed;left:0;top:0;z-index:59;max-width:min(270px,78vw);background:var(--panel);color:var(--text);border:1px solid var(--gold);
+    border-radius:12px;padding:10px 13px;font-size:13.5px;line-height:1.5;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;pointer-events:none;box-shadow:0 12px 34px rgba(0,0,0,.4)}
+  #say.on{opacity:1;visibility:visible}
+  body.wl-open #wick,body.wl-open #say,body.wl-open .beast,.wick-off #wick,.wick-off #say,.touring #wick,.touring #say,.touring .beast{display:none}
+  .sparkbox{position:relative}
+  .spark{position:absolute;z-index:3;width:38px;height:38px;border:0;background:none;padding:0;cursor:pointer}
+  html{--spark:var(--gold)}html[data-world="light"],html[data-world="paper"]{--spark:#f2ae1c}
+  .spark::before{content:"";position:absolute;inset:11px;background:var(--spark);transform:rotate(45deg);
+    box-shadow:0 0 18px 5px color-mix(in srgb,var(--spark) 60%,transparent);animation:spark 1.5s ease-in-out infinite alternate}
+  @keyframes spark{from{transform:rotate(45deg) scale(.72)}to{transform:rotate(45deg) scale(1.12) translate(-3px,-3px)}}
+  #wltask{display:flex;gap:10px;align-items:baseline;padding:9px 16px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.45;color:var(--text)}
+  #wltask b{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--gold);flex:none}
+  #wltask.ok{color:var(--green)}#wltask.ok b{color:var(--green)}
+  .wlc .star{position:absolute;top:9px;right:28px;font-size:13px;color:var(--gold)}
+  #profile{max-height:calc(100vh - 76px);overflow:auto}
+  .keyrow{display:grid;grid-template-columns:68px 1fr auto;gap:8px;align-items:center;font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:7px}
+  .keyrow i{height:7px;border-radius:5px;background:linear-gradient(90deg,var(--gold) var(--p),var(--panel2) var(--p));border:1px solid var(--line)}
+  .keyrow b{color:var(--text)}
+  .phint{font-size:12.5px;line-height:1.5;color:var(--text);margin:10px 0 0}
+  .shelf{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-height:20px;align-items:end}.shelf .no{opacity:.2;filter:grayscale(1)}
+  #exitbtn.open{border-color:var(--green);color:var(--green);animation:doorglow 1.4s ease-in-out infinite alternate}
+  @keyframes doorglow{to{box-shadow:0 0 34px color-mix(in srgb,var(--green) 55%,transparent)}}
+  #out{position:fixed;inset:0;z-index:101;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#07090f;color:#ecf0e6;padding:18px;text-align:center}
+  #out.on{display:flex}#out canvas{width:min(960px,100%);max-height:58vh;object-fit:contain;image-rendering:pixelated}
+  #out p{margin:0;font-size:17px;line-height:1.55;max-width:560px;min-height:54px}
+  #out .wl-row{justify-content:center}#out a,#out button{background:#e8714e;color:#1f0f09;border:0;border-radius:10px;padding:13px 20px;font:600 15px var(--body);text-decoration:none;cursor:pointer}
+  #out button{background:none;color:#ecf0e6;border:1px solid #6d7a72}
+  @media(max-width:640px){#wick{padding:4px}}
+  @media print{#wick,#say,#gloom,.beast,.spark,#out,#back{display:none!important}}
   /* ---------- уважение к reduced motion ---------- */
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
@@ -592,13 +629,14 @@ else if(!_p&&matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)doc
   <div class="hint" id="boothint" data-en="WARMING UP THE WORKSHOP…">ПОДГОТОВКА МАСТЕРСКОЙ…</div>
 </div>
 <div id="crt"></div>
+<div id="gloom" aria-hidden="true"></div>
 <canvas id="stars"></canvas>
 <canvas id="fx"></canvas>
 <div id="progress" aria-hidden="true"><i id="progbar"></i></div>
 
 <header id="hud">
   <div class="lg">RUSTAM<span>.CHU</span></div>
-  <span class="chip" id="bstamp" title="штамп сборки: если после публикации не сменился — у вас кэш" data-en-t="build stamp: if it did not change after publishing, you are looking at a cached page">v01.01 15:20 МСК</span>
+  <span class="chip" id="bstamp" title="штамп сборки: если после публикации не сменился — у вас кэш" data-en-t="build stamp: if it did not change after publishing, you are looking at a cached page">v01.01 18:57 МСК</span>
   <nav>
     <a href="#skills" data-en="SKILLS">НАВЫКИ</a>
     <a href="#cases" data-en="CASES">ИЗБРАННОЕ</a>
@@ -641,7 +679,9 @@ else if(!_p&&matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)doc
   </div>
   <div class="pbar"><i id="pbarfill" style="width:0%"></i></div>
   <div class="pstats" id="pstats"></div>
+  <div id="pkey"></div>
   <div class="pach" id="pach"></div>
+  <button class="preset" id="wickbtn" type="button"></button>
   <button class="preset" id="preset" type="button" data-en="RESET PROGRESS">СБРОСИТЬ ПРОГРЕСС</button>
 </div>
 
@@ -653,8 +693,8 @@ else if(!_p&&matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)doc
   <div class="over" data-en="— PORTFOLIO —">— ПОРТФОЛИО —</div>
   <h1 id="title" data-en="RUSTAM CHUCHUEV">ЧУЧУЕВ РУСТАМ</h1>
   <p class="sub"><span id="subpre" data-en="I build ">Создаю </span><b id="typer"></b><span id="caret">▌</span></p>
-  <p class="sub2" data-en="One file, no libraries. Sections, stands and sound written from scratch. Look, touch, change the theme.">Один файл, без библиотек. Секции, стенды и звук написаны с нуля.
-    Смотрите, трогайте, меняйте стили.</p>
+  <p class="sub2" data-en="One file, no libraries. Sections, stands and sound written from scratch. The lights have gone out here. Collect ten sparks and the EXIT door will open.">Один файл, без библиотек. Секции, стенды и звук написаны с нуля.
+    Свет здесь погас. Соберите десять искр, и дверь «ВЫХОД» откроется.</p>
   <nav id="menu">
     <button class="mi" data-go="#weblab" data-en="SEE THE WORK">СМОТРЕТЬ РАБОТЫ</button>
     <button class="mi" data-go="#cases" data-en="FEATURED CASES">ИЗБРАННЫЕ КЕЙСЫ</button>
@@ -766,6 +806,7 @@ else if(!_p&&matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)doc
   <div class="box">
     <div class="wbar"><span class="t" id="wlm-title" data-en="STAND">СТЕНД</span><span class="sp"></span>
       <button class="x" id="wlm-close" aria-label="закрыть" data-en-al="close">✕</button></div>
+    <div id="wltask" hidden></div>
     <div class="wbody" id="wlm-body"></div>
   </div>
 </div>
@@ -1057,6 +1098,10 @@ const MARK_RU={
   end:"Дочитано до самого конца",
   tour:"Прошли экскурсию до конца",
   mystyle:"Собрали собственный стиль",
+  lit:"Свет в мастерской снова горит",
+  zoo:"Вся живность восьми стилей в сборе",
+  deeds:"Сделаны дела всех стендов",
+  out:"Дверь «ВЫХОД» открылась",
   all:"Исследовано всё: стопроцентный гость"
 };
 const MARK_EN={
@@ -1072,11 +1117,15 @@ const MARK_EN={
   end:"Read all the way down",
   tour:"Finished the guided tour",
   mystyle:"Assembled your own theme",
+  lit:"The workshop lights are on again",
+  zoo:"All the creatures of eight themes together",
+  deeds:"The tasks of every stand are done",
+  out:"The EXIT door has opened",
   all:"Explored everything: a hundred-percent guest"
 };
 const MARK_NAMES=MARK_RU;
 function MN(){ return (typeof LANG!=="undefined"&&LANG==="en")?MARK_EN:MARK_RU; }
-const POOL_TOTAL=8+16+8+2+Object.keys(MARK_RU).length;
+const POOL_TOTAL=8+16+8+2+10+8+16+Object.keys(MARK_RU).length; /* разделы, стенды, стили, языки, искры, живность, дела, отметки */
 
 function pooladd(t){ if(PROFILE.pool.includes(t)) return; PROFILE.pool.push(t); saveProfile(); renderExplored();
   if(PROFILE.pool.length>=POOL_TOTAL-1&&!PROFILE.marks.includes("all")){ mark("all"); window.FXX&&FXX.fireworks(); } }
@@ -1103,7 +1152,8 @@ function explored(){ return Math.min(100,Math.round(PROFILE.pool.length/POOL_TOT
 function toast(title,sub){
   const t=document.createElement("div"); t.className="toast";
   t.innerHTML='<span class="cup">✦</span><div><div class="tt">'+(sub||((typeof LANG!=="undefined"&&LANG==="en")?"MARK":"ОТМЕТКА"))+'</div><div class="tx">'+title+"</div></div>";
-  $("#toasts").appendChild(t);
+  const box=$("#toasts"); while(box.children.length>2) box.firstChild.remove();
+  box.appendChild(t);
   setTimeout(()=>{ t.classList.add("bye"); setTimeout(()=>t.remove(),450); },3400);
 }
 function mark(id,title){
@@ -1120,6 +1170,7 @@ function renderExplored(){
   const f=$("#pbarfill"); if(f) f.style.width=p+"%";
   const l=$("#plvl"); if(l) l.textContent=((typeof LANG!=="undefined"&&LANG==="en")?"EXPLORED ":"ИССЛЕДОВАНО ")+p+"%";
   renderPanel();
+  if(window.KEYOK) renderKey();
 }
 function renderPanel(){
   const st=$("#pstats"); if(!st) return;
@@ -1258,6 +1309,9 @@ lazy("fx",function(){
   const flies=Array.from({length:7},()=>({
     x:Math.random()*innerWidth,y:Math.random()*innerHeight,
     a:Math.random()*6.28,sp:.25+Math.random()*.4,ph:Math.random()*6.28}));
+  /* каждая собранная искра это ещё один светлячок */
+  const fly=()=>flies.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,a:Math.random()*6.28,sp:.25+Math.random()*.4,ph:Math.random()*6.28});
+  G().sp.forEach(fly); document.addEventListener("playgain",e=>{ if(e.detail==="sp") fly(); });
   let P=[];
   function burst(px,py,n,cols){
     for(let i=0;i<(n||12);i++){
@@ -1282,6 +1336,7 @@ lazy("fx",function(){
     requestAnimationFrame(loop);
     if(t-last<33||document.hidden) return; last=t;
     x.clearRect(0,0,W,H);
+    if(window.FXW) FXW(x,DPR);
     const fc=cssv("--gold");
     for(const f of flies){
       f.ph+=.03; f.a+=(Math.random()-.5)*.2;
@@ -1678,8 +1733,10 @@ $$("#menu .mi[data-go]").forEach(b=>b.addEventListener("click",()=>{
 (function(){
   const e=$("#exitbtn"); if(!e) return;
   e.addEventListener("click",()=>{
+    if(doorOpen()){ openDoor(); return; }
     mark("exit");
-    toast("Отсюда выхода нет. Зато можно распечатать резюме: Ctrl+P","ПОДСКАЗКА");
+    const g=G();
+    toast(L("Заперто. Ключ: искры ","Locked. The key: sparks ")+g.sp.length+"/"+NEED.sp+L(", живность ",", creatures ")+g.be.length+"/"+NEED.be+L(", дела ",", tasks ")+g.tk.length+"/"+NEED.tk,L("ДВЕРЬ","DOOR"));
     beep(180,.14,"sawtooth",.12);
   });
 })();
@@ -1710,10 +1767,10 @@ $$("#menu .mi[data-go]").forEach(b=>b.addEventListener("click",()=>{
   ni.value=PROFILE.name||"";
   ni.addEventListener("input",()=>{ PROFILE.name=ni.value; saveProfile(); renderPanel(); });
   $("#preset").addEventListener("click",()=>{
-    PROFILE={name:"",pool:[],marks:[],wl:[],world:"neon",snd:PROFILE.snd}; saveProfile();
+    PROFILE={name:"",pool:[],marks:[],wl:[],world:"neon",snd:PROFILE.snd,lang:LANG}; saveProfile();
     try{ applyWorld("neon",true); }catch(e){}
     $$("#wlgrid .done").forEach(x=>x.remove());
-    ni.value=""; renderExplored(); beep(200,.15,"sawtooth",.12);
+    ni.value=""; renderExplored(); window.PLAY&&PLAY.reset(); beep(200,.15,"sawtooth",.12);
   });
 })();
 
@@ -1737,7 +1794,8 @@ $$("#menu .mi[data-go]").forEach(b=>b.addEventListener("click",()=>{
           L("стенды","stands")+' · <span class="c">open</span> &lt;id&gt; — '+L("открыть стенд","open a stand"));
         line('<span class="c">style</span> &lt;'+L("имя","name")+'|list&gt; — '+L("сменить стиль","change theme")+
           ' · <span class="c">lang</span> ru|en — '+L("язык интерфейса","interface language")+
-          ' · <span class="c">tour</span> — '+L("экскурсия","guided tour"));
+          ' · <span class="c">tour</span> — '+L("экскурсия","guided tour")+
+          ' · <span class="c">key</span> — '+L("что осталось до двери","what is left before the door"));
         line('<span class="c">log</span> — '+L("журнал ошибок страницы","page error log")+
           ' · <span class="c">perf</span> — '+L("метрики загрузки","load metrics")+
           ' · <span class="c">contact</span> · <span class="c">stamp</span> · <span class="c">clear</span>');
@@ -1795,6 +1853,8 @@ $$("#menu .mi[data-go]").forEach(b=>b.addEventListener("click",()=>{
       case "secret": line('<span class="d">подсказка: наберите слово rustam прямо на странице, не в поле ввода</span>'); break;
       case "sudo": line('<span class="m">права не выдам, но смелость уважаю</span>'); break;
       case "tour": line('<span class="g">начинаю экскурсию…</span>'); setTimeout(()=>window.startTour&&startTour(),300); break;
+      case "свет": case "light": line('<span class="g">'+L("в углу консоли что-то загорелось…","something lit up in the corner of the console…")+"</span>"); document.dispatchEvent(new CustomEvent("lightword")); break;
+      case "key": case "ключ":{ const g=G(); line(L("искры","sparks")+" "+g.sp.length+"/"+NEED.sp+" · "+L("живность","creatures")+" "+g.be.length+"/"+NEED.be+" · "+L("дела","tasks")+" "+g.tk.length+"/"+NEED.tk); line('<span class="d">'+nextHint()[1]+"</span>"); break; }
       case "matrix": line('<span class="g">заводим цифровой дождь…</span>'); window.matrixRain&&matrixRain(); break;
       case "clear": out.innerHTML=""; break;
       default: line('<span class="m">'+L("команда не найдена","command not found")+'</span> — help');
@@ -2924,9 +2984,8 @@ function dPal(el){
       const d=ce("div","wl-sw",'<i style="background:'+hex+'"></i>'+hex);
       d.style.cursor="pointer";
       d.addEventListener("click",()=>{
-        let okc=false;
-        try{ navigator.clipboard.writeText(hex); okc=true; }catch(e){}
-        msg.textContent=okc?(L("Скопировано: ","Copied: ")+hex):("HEX: "+hex);
+        msg.textContent="HEX: "+hex;
+        try{ navigator.clipboard.writeText(hex).then(()=>{ msg.textContent=L("Скопировано: ","Copied: ")+hex; },()=>{}); }catch(e){}
         beep(880,.04,"triangle",.08); });
       grid.appendChild(d); });
   }
@@ -3218,6 +3277,7 @@ function wlOpen(id,viaPop){
   wlm.classList.add("on");
   wlLastFocus=document.activeElement;
   item[4](wbody);
+  document.dispatchEvent(new CustomEvent("wlopen",{detail:id}));
   setTimeout(()=>{ try{ $("#wlm-close").focus(); }catch(e){} },60);
   beep(660,.06,"triangle",.1);
   if(!viaPop){ try{ history.pushState({wl:id},""); }catch(e){} }
@@ -3273,6 +3333,302 @@ if(location.hash.startsWith("#demo=")){
 }
 window.WLAPI={open:wlOpen,list:()=>WL.filter(x=>!x[5]).map(x=>[x[0],L(x[2],x[6])])};
 })();
+
+/* ---------- ЖИЗНЬ МАСТЕРСКОЙ: искры, живность миров, дела стендов, дверь ----------
+   Прогресс лежит в PROFILE.g. Чтобы дверь ВЫХОД открылась, нужны все искры,
+   NEED.be зверей и NEED.tk дел. Подсказки говорит Фитиль (#wick). */
+/* фигурки: строка это ряд точек, буква это цвет стиля */
+const SPR={
+ wick:["....bbbb.....","...bbbbbb....","...bffffb....","...bfkfkb....","...bffffb....","..baaaaaab...",".aaaaaaaaaw..",".aaaaaaa..w..",".f.aaaa.fwww.","...aaaa..wgw.","...aaaa..ggg.","...d..d..wgw.","..dd..dd....."],
+ neon:["a...a......","aaaaa.....a","akaka.....a","aaaaa....a.",".aaaaaaaaa.","..aaaaaaa..","..aaaaaaa..","..a.a..a.a."],
+ fantasy:["b....b....b","bb..bbb..bb","bbbbbbbbbbb","bbbbgbgbbbb",".bb.bbb.bb.","..b..b..b.."],
+ frost:["t...t......","ttttt....t.","tkttk...ttt",".tttt..aatt","..ttttttat.","..tttttt...","..t.t.t.t.."],
+ retro:["....g......","....d......","..nnnnnnn..","..nknnnkn..","..nnnnnnn..",".n.ggggg.n.","...nnnnn...","...n...n..."],
+ vapor:["...bbbbb...","..bbabbab..",".bbbbbbbbb.",".bkbbbbbkb.","..b.b.b.b..","..b.b.b.b..","...b.b.b..."],
+ light:[".gg.....gg.","gbbg.k.gbbg","gbbggkggbbg",".ggggkgggg.","..gg.k.gg..",".gbg.k.gbg.","..g.....g.."],
+ paper:[".....t.....","....tt.....","t...ttt....","tt.tttt..tt",".ttttttttt.","..ttttttt..","....tt....."],
+ custom:["...aaaaa...","..aaaaaaa..",".abababakaa","aaabababaaa","a.aaaaaaa.g","a..a...a...","aaaa...aa.."]};
+const store=(k)=>{ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } };
+const NEED={sp:10,be:5,tk:8};
+function G(){ const g=PROFILE.g=PROFILE.g||{}; ["sp","be","tk"].forEach(k=>{ if(!Array.isArray(g[k])) g[k]=[]; }); return g; }
+const CALM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function sprite(cv,name,sc){
+  const m=SPR[name], x=cv.getContext("2d"), C={a:"--cyan",b:"--magenta",g:"--gold",n:"--green",t:"--text",d:"--dim",w:"--dim"};
+  const c={f:"#e8b890",k:"#15121c"}; for(const k in C) c[k]=cssv(C[k]); if(/light|paper/.test(document.documentElement.dataset.world||"")) c.g="#f2ae1c";
+  cv.width=m[0].length; cv.height=m.length; cv.style.width=cv.width*sc+"px"; cv.style.height=cv.height*sc+"px";
+  m.forEach((r,j)=>[...r].forEach((p,i)=>{ if(p!=="."){ x.fillStyle=c[p]; x.fillRect(i,j,1,1); } }));
+  return cv;
+}
+const mkcv=(n,s)=>sprite(document.createElement("canvas"),n,s);
+
+const SPARKS=[
+ ["hero","#hero",()=>L("Имя на самом верху сидит неплотно. Постучите по нему три раза.","The name at the very top is loose. Knock on it three times.")],
+ ["ticker","#stats",()=>L("Бегущая строка что-то везёт. Остановите её пальцем.","The running line is carrying something. Stop it with a finger.")],
+ ["stats","#stats",()=>L("Среди чисел есть одно пустое. В пустом удобно прятать.","One of the numbers is empty. Empty things are good for hiding.")],
+ ["skills","#skills",()=>L("Загляните в самую середину паутины навыков.","Look into the very middle of the skills web.")],
+ ["cases","#cases",()=>L("Третий кейс рисует картины из чисел. На третьей картине что-то блеснёт.","The third case paints from numbers. Something glints on the third painting.")],
+ ["weblab","#weblab",()=>L("У полигона одна искра лежит прямо на виду.","One spark lies in plain sight at the playground.")],
+ ["process","#process",()=>L("Раскройте все пять шагов: за последним горит огонёк.","Open all five steps: there is a light behind the last one.")],
+ ["workshop","#workshop",()=>L("В мастерской кто-то забыл искру на последнем верстаке.","Somebody left a spark on the last workbench.")],
+ ["console","#console",()=>L("Консоль знает слово «свет». Напишите его.","The console knows the word «light». Type it.")],
+ ["contact","#contact",()=>L("Дойдите до самого низа. Там ещё тлеет.","Go to the very bottom. Something still glows there.")]
+];
+const BEASTS={neon:["Неонка","Neonette",0],fantasy:["Сажа","Soot",1],frost:["Пурга","Blizzard",0],retro:["Винтик","Cog",0],
+  vapor:["Медуза Ля","Jelly La",1],light:["Солнышко","Sunny",1],paper:["Листок","Leaflet",1],custom:["Хамелеон Тон","Tone the chameleon",0]};
+const click=(t,s)=>e=>e.type==="click"&&e.target.closest(s)&&(!t||t.test(e.target.closest(s).textContent));
+const times=(n,f)=>(e,st)=>f(e)&&++st.n>=n;
+/* дело стенда: слова и проверка. Проверка видит событие внутри окна стенда */
+const TASKS={
+ dash:["Обновите данные три раза.","Refresh the data three times.",times(3,click(/НОВЫЕ|NEW/,".wl-btn"))],
+ shop:["Положите что-нибудь в корзину и оформите заказ.","Put something in the cart and place the order.",(e,st,b)=>e.type==="click"&&b.textContent.includes("✅")],
+ kanban:["Доведите любую задачу до столбца «Готово».","Bring any task to the «Done» column.",(e,st)=>{ const c=(store("rustamchu_kanban")||[])[2]; const n=c?c.length:2; if(st.was===undefined){ st.was=st.start; } const r=n>st.was; st.was=n; return r; }],
+ chat:["Задайте гиду два вопроса.","Ask the guide two questions.",times(2,e=>e.type==="click"&&!!e.target.closest(".wl-btn")||e.type==="keydown"&&e.key==="Enter"&&!!e.target.value)],
+ form:["Заполните анкету до конца и отправьте.","Fill the form to the end and submit it.",(e,st,b)=>{ const c=click(/ОТПРАВИТЬ|SUBMIT/,".wl-btn")(e); return c&&!b.querySelector('input[type=checkbox]:not(:checked)'); }],
+ table:["Найдите в реестре запись по названию.","Find an entry in the registry by name.",(e,st,b)=>e.type==="input"&&e.target.value.trim().length>2&&b.querySelectorAll("tbody tr,table tr").length>1],
+ editor:["Допишите в текст слово «свет».","Add the word «light» to the text.",e=>e.type==="input"&&/свет|light/i.test(e.target.value||"")&&!/свет|light/i.test(e.target.defaultValue||"")],
+ cal:["Впишите событие в любой день.","Write an event into any day.",(e,st,b)=>(click(/ДОБАВИТЬ|ADD/,".wl-btn")(e)||e.type==="keydown"&&e.key==="Enter")&&Object.values(store("rustamchu_cal")||{}).some(x=>x.length)],
+ gal:["Пролистайте пять картин.","Leaf through five paintings.",times(5,click(null,".wl-gnav"))],
+ synth:["Сыграйте шесть нот.","Play six notes.",times(6,e=>e.type==="pointerdown"&&!!e.target.closest(".wl-key"))],
+ phys:["Добавьте пять шариков и устройте взрыв.","Add five balls and set off a blast.",(e,st)=>{ if(e.type==="pointerdown"&&e.target.tagName==="CANVAS") st.n++; return st.n>=5&&click(/ВЗРЫВ|BLAST/,".wl-btn")(e); }],
+ ds:["Соберите собственный стиль и примените его.","Build your own theme and apply it.",click(/ПРИМЕНИТЬ|APPLY/,".wl-btn")],
+ palette:["Выберите схему и скопируйте любой цвет.","Pick a scheme and copy any colour.",click(null,".wl-sw")],
+ scope:["Запустите генератор и поменяйте высоту звука.","Start the generator and change the pitch.",(e,st)=>{ if(click(/ЗАПУСТИТЬ|START/,".wl-btn")(e)) st.n=1; return st.n&&e.type==="input"; }],
+ card:["Впишите в визитку своё имя.","Put your own name on the card.",(e,st,b)=>e.type==="input"&&e.target===b.querySelector(".wl-in")&&e.target.value.trim().length>1],
+ src:["Загляните в три раздела кода.","Look into three parts of the code.",times(3,click(null,".wl-btn"))]
+};
+function doorOpen(){ const g=G(); return g.sp.length>=NEED.sp&&g.be.length>=NEED.be&&g.tk.length>=NEED.tk; }
+function nextHint(){
+  const g=G(), near=[...SPARKS].filter(s=>!g.sp.includes(s[0]));
+  if(near.length){
+    const mid=s=>{ const r=document.querySelector(s[1]).getBoundingClientRect(); return Math.abs((r.top+r.bottom)/2-innerHeight/2); };
+    near.sort((a,b)=>mid(a)-mid(b)); return ["sp:"+near[0][0],near[0][2]()];
+  }
+  if(g.be.length<NEED.be||doorOpen()&&g.be.length<8){
+    const w=Object.keys(BEASTS).find(k=>!g.be.includes(k)), n=w==="custom"?L("СВОЙ: его собирают в стенде «Дизайн-система»","CUSTOM: you build it in the «Design system» stand"):(WORLDS.find(x=>x[0]===w)||[])[LANG==="en"?2:1];
+    if(!doorOpen()) return ["be:"+w,L("В каждом стиле живёт свой зверёк. Ищите в стиле ","Every theme has its own creature. Look in the theme ")+n+L(". Появится, нажмите на него.",". When it shows up, tap it.")];
+  }
+  if(!doorOpen()){ const t=Object.keys(TASKS).find(k=>!g.tk.includes(k)), nm=(window.WLAPI?WLAPI.list():[]).find(x=>x[0]===t)||[t,t];
+    return ["tk:"+t,L("Стенд «","Stand «")+nm[1]+"»: "+L(TASKS[t][0],TASKS[t][1])]; }
+  return ["door",g.end?L("Дверь открыта. Можно выйти ещё раз или поискать то, что осталось.","The door is open. Go out again or look for what is left.")
+    :L("Слышите? Щёлкнул замок. Идите наверх, к кнопке «ВЫХОД».","Hear that? The lock clicked. Go up to the EXIT button.")];
+}
+/* полоски ключа, полка зверей и подсказка в карточке исследователя */
+function renderKey(){
+  const el=$("#pkey"); if(!el||typeof WORLDS==="undefined") return; const g=G();
+  const row=(n,v,m)=>'<div class="keyrow"><span>'+n+'</span><i style="--p:'+Math.min(100,v/m*100)+'%"></i><b>'+v+"/"+m+"</b></div>";
+  el.innerHTML='<div class="plvl" style="margin-top:12px">'+(doorOpen()?L("ДВЕРЬ «ВЫХОД» ОТКРЫТА","THE EXIT DOOR IS OPEN"):L("КЛЮЧ ОТ ДВЕРИ «ВЫХОД»","THE KEY TO THE EXIT DOOR"))+"</div>"+
+    row(L("Искры","Sparks"),g.sp.length,NEED.sp)+row(L("Живность","Creatures"),g.be.length,NEED.be)+row(L("Дела","Tasks"),g.tk.length,NEED.tk)+
+    '<p class="phint"></p><div class="shelf"></div>';
+  el.querySelector(".phint").textContent=nextHint()[1];
+  const sh=el.querySelector(".shelf");
+  Object.keys(BEASTS).forEach(k=>{ const c=mkcv(k,2), got=g.be.includes(k); c.title=got?L(BEASTS[k][0],BEASTS[k][1]):"?"; if(!got) c.className="no"; sh.appendChild(c); });
+  const wb=$("#wickbtn"); if(wb) wb.textContent=PROFILE.wickoff?L("ПОЗВАТЬ ФИТИЛЯ","CALL WICK BACK"):L("ОТПУСТИТЬ ФИТИЛЯ ОТДОХНУТЬ","LET WICK REST");
+  const ex=$("#exitbtn"); if(ex){ const o=doorOpen(); ex.classList.toggle("open",o);
+    const t=o?L("ВЫХОД ОТКРЫТ","THE EXIT IS OPEN"):L("ВЫХОД","EXIT"); if(ex.textContent!==t) ex.textContent=t; }
+  const gl=$("#gloom"); if(gl) gl.style.opacity=1-g.sp.length/NEED.sp;
+}
+function gain(kind,id,title,sub){
+  const g=G(); if(g[kind].includes(id)) return false;
+  const was=doorOpen(); g[kind].push(id); saveProfile(); toast(title,sub); pooladd(kind+":"+id);
+  if(kind==="sp"&&g.sp.length===NEED.sp){ mark("lit"); chord(); window.FXX&&FXX.fireworks(); }
+  if(kind==="be"&&g.be.length===8) mark("zoo");
+  if(kind==="tk"&&g.tk.length===16) mark("deeds");
+  renderExplored(); document.dispatchEvent(new CustomEvent("playgain",{detail:kind}));
+  if(!was&&doorOpen()) setTimeout(()=>{ chord(); window.FXX&&FXX.fireworks(); window.wickSay&&wickSay(nextHint()[1],9000); },1500);
+  return true;
+}
+
+/* дела стендов: полоска над стендом и один слушатель на всё окно */
+(function(){
+  const body=$("#wlm-body"), bar=$("#wltask"); if(!body||!bar) return;
+  let cur=null, st={n:0};
+  function show(){ const t=TASKS[cur]; bar.hidden=!t; if(!t) return; const ok=G().tk.includes(cur);
+    bar.className=ok?"ok":""; bar.innerHTML="<b>"+(ok?L("СДЕЛАНО ★","DONE ★"):L("ДЕЛО","TASK"))+"</b><span>"+L(t[0],t[1])+"</span>"; }
+  document.addEventListener("wlopen",e=>{ cur=e.detail; const k=(store("rustamchu_kanban")||[])[2]; st={n:0,start:k?k.length:2}; show(); });
+  document.addEventListener("langchange",()=>{ if(cur) show(); });
+  const on=e=>{ const t=TASKS[cur]; if(!t||G().tk.includes(cur)) return; const id=cur;
+    setTimeout(()=>{ try{ if(t[2](e,st,body)&&cur===id&&gain("tk",id,L(t[0],t[1]),L("ДЕЛО СДЕЛАНО ★","TASK DONE ★"))){ show(); stars(); chord(); } }catch(x){ console.error("дело "+id+": "+x.message); } },0); };
+  /* click проверяем после самого стенда, но кнопку запоминаем до перерисовки */
+  ["click","input","change","keydown","pointerdown","drop"].forEach(n=>body.addEventListener(n,e=>{
+    const el=e.target, c={type:e.type,key:e.key,target:{tagName:el.tagName,value:el.value,defaultValue:el.defaultValue,closest:s=>el.closest(s)?{textContent:el.closest(s).textContent}:null}};
+    if(e.type==="input") c.target=el;
+    else ["."+"wl-btn",".wl-gnav",".wl-key",".wl-sw"].forEach(s=>{ const f=el.closest(s); if(f){ const o={textContent:f.textContent}; const p=c.target.closest; c.target.closest=q=>q===s?o:p(q); } });
+    on(c); },true));
+  function stars(){ $$("#wlgrid .wlc").forEach(c=>{ const has=G().tk.includes(c.dataset.id), s=c.querySelector(".star");
+    if(has&&!s){ const d=document.createElement("span"); d.className="star"; d.textContent="★"; c.appendChild(d); } if(!has&&s) s.remove(); }); }
+  window.wlStars=stars; document.addEventListener("langchange",()=>setTimeout(stars,0)); stars();
+})();
+
+lazy("play",function(){
+  const tune=[392,440,523,587,659,587,659,784,880,1046];
+  /* ---- искры ---- */
+  const live={};
+  function put(id,host,css){
+    if(G().sp.includes(id)||live[id]||!host) return;
+    if(getComputedStyle(host).position==="static") host.classList.add("sparkbox");
+    const b=document.createElement("button"); b.className="spark"; b.type="button"; b.style.cssText=css; b.dataset.id=id;
+    const lab=()=>b.setAttribute("aria-label",L("искра","spark")); lab();
+    b.addEventListener("click",e=>{ e.stopPropagation(); e.preventDefault(); const r=b.getBoundingClientRect(), n=G().sp.length;
+      window.FXX&&FXX.burst(r.left+19,r.top+19,34,[cssv("--gold"),cssv("--text")]); beep(tune[n]||880,.5,"triangle",.14); setTimeout(()=>beep((tune[n]||880)*1.5,.4,"sine",.08),120);
+      b.remove(); delete live[id]; gain("sp",id,L("Мастерская стала светлее","The workshop is brighter"),L("ИСКРА ","SPARK ")+(n+1)+" / "+NEED.sp); });
+    host.appendChild(b); live[id]=b; return b;
+  }
+  const show={
+    hero:()=>put("hero",$("#hero"),"left:calc(50% - 19px);top:16px"), ticker:()=>put("ticker",$("#stats"),"left:50%;top:-6px"),
+    stats:()=>put("stats",$$("#stats .stat")[3],"right:4px;top:4px"), skills:()=>put("skills",$("#radar").parentElement,"left:"+($("#radar").offsetLeft+$("#radar").offsetWidth/2-19)+"px;top:"+($("#radar").offsetTop+$("#radar").offsetHeight/2-19)+"px"),
+    cases:()=>put("cases",$("#c3roll").parentElement,"right:0;bottom:0"), weblab:()=>put("weblab",$("#weblab .shead"),"right:0;top:50%;margin-top:-19px"),
+    process:()=>{ const s=$$(".step"); put("process",s[s.length-1],"right:8px;top:8px"); }, workshop:()=>{ const d=$$(".dev"); put("workshop",d[d.length-1],"right:8px;top:8px"); },
+    console:()=>put("console",$("#console"),"right:18px;bottom:0"), contact:()=>put("contact",$("#contact"),"left:calc(50% - 19px);bottom:-4px")
+  };
+  function lay(){ ["weblab","workshop","contact"].forEach(k=>show[k]()); }
+  const on=(s,f)=>{ const e=document.querySelector(s); e&&e.addEventListener("click",f); };
+  let kn=0,ro=0;
+  on("#title",()=>{ const t=$("#title"); if(!CALM&&t.animate) t.animate([{transform:"rotate(0)"},{transform:"rotate("+(kn%2?-1:1)+"deg)"},{transform:"rotate(0)"}],160); beep(200+kn*60,.06,"square",.07); if(++kn>=3) show.hero(); });
+  on("#ticker",()=>{ const r=$("#tickrow"); r.style.animationPlayState="paused"; setTimeout(()=>r.style.animationPlayState="",2500); show.ticker(); });
+  const z=$$("#stats .stat")[3]; z&&z.addEventListener("click",show.stats);
+  on("#radar",show.skills); on("#c3roll",()=>{ if(++ro>=3) show.cases(); });
+  $$(".step").forEach(s=>s.addEventListener("click",()=>{ if($$(".step").every(x=>x.classList.contains("open"))) show.process(); }));
+  document.addEventListener("lightword",()=>show.console());
+
+  /* ---- Фитиль ---- */
+  const SC=innerWidth<640?3:3.5, w=document.createElement("button"), wc=mkcv("wick",SC), say=document.createElement("div");
+  w.id="wick"; w.type="button"; w.appendChild(wc); say.id="say"; say.setAttribute("role","status");
+  const wl=()=>w.setAttribute("aria-label",L("Фитиль, проводник. Нажмите, чтобы получить подсказку","Wick, your guide. Press for a hint")); wl();
+  document.body.append(say,w);
+  const pet=document.createElement("canvas"); pet.className="beast"; pet.style.cssText="pointer-events:none;padding:0;z-index:57;display:none"; pet.setAttribute("aria-hidden","true"); document.body.append(pet);
+  let x=Math.min(innerWidth*.72,innerWidth-90), tx=x, dir=-1, rest=0, sleepy=0, hop=0, sayT=0, px=x, phase=0, lastY=scrollY, askId="", askN=0;
+  const W=wc.width*SC+12, H=wc.height*SC+12, lo=()=>{ const b=$("#back"); const r=b?b.getBoundingClientRect().right:0; return r+8; }, hi=()=>innerWidth-W-6;
+  function placeSay(){ const r=say.offsetWidth, l=Math.max(8,Math.min(innerWidth-r-8,x+W/2-r/2)); say.style.transform="translate("+l+"px,"+(innerHeight-H-say.offsetHeight-8)+"px)"; }
+  window.wickSay=function(t,ms){ say.textContent=t; say.classList.add("on"); placeSay(); clearTimeout(sayT); sayT=setTimeout(()=>say.classList.remove("on"),ms||Math.max(4200,t.length*75)); };
+  function wake(){ sleepy=0; }
+  w.addEventListener("click",()=>{ wake(); hop=1; const h=nextHint(); beep(620,.07,"triangle",.1); setTimeout(()=>beep(780,.07,"triangle",.1),80);
+    askN=h[0]===askId?askN+1:1; askId=h[0];
+    /* трижды спросили об одном и том же: достаёт искру сам (и с клавиатуры тоже можно) */
+    if(h[0].startsWith("sp:")&&askN>=3){ const id=h[0].slice(3); show[id](); askN=0;
+      if(live[id]){ wickSay(L("Ладно, подсвечу. Вон она!","All right, I will light it up. There it is!")); live[id].scrollIntoView({behavior:CALM?"auto":"smooth",block:"center"}); live[id].focus({preventScroll:true}); return; } }
+    if(h[0]==="door") setTimeout(()=>$("#exitbtn").scrollIntoView({behavior:CALM?"auto":"smooth",block:"center"}),900);
+    wickSay(h[1]); });
+  document.addEventListener("playgain",()=>{ hop=1; wake(); });
+  function dress(){ sprite(wc,"wick",SC); const k=document.documentElement.dataset.world||"neon", g=G(), n=g.be.includes(k)?k:g.be[g.be.length-1];
+    if(n){ sprite(pet,n,2.5); pet.style.display=""; pet.dataset.fly=BEASTS[n][2]; } else pet.style.display="none"; }
+  function off(){ document.body.classList.toggle("wick-off",!!PROFILE.wickoff); if(PROFILE.wickoff) pet.style.display="none"; else dress(); }
+  const wb=$("#wickbtn"); wb&&wb.addEventListener("click",()=>{ PROFILE.wickoff=!PROFILE.wickoff; saveProfile(); off(); renderKey(); });
+  addEventListener("scroll",()=>{ const d=scrollY-lastY; if(Math.abs(d)<60) return; lastY=scrollY; wake(); tx=Math.max(lo(),Math.min(hi(),x+(d>0?90:-90))); rest=40; },{passive:true});
+  ["pointerdown","keydown"].forEach(n=>addEventListener(n,wake,{passive:true}));
+  new MutationObserver(()=>document.body.classList.toggle("touring",$("#tourbox").classList.contains("on"))).observe($("#tourbox"),{attributes:true});
+
+  /* ---- зверь текущего стиля ---- */
+  let beast=null, wait=G().hi?150:460;
+  const world=()=>document.documentElement.dataset.world||"neon";
+  function call(){
+    const k=world(); if(beast||!BEASTS[k]||G().be.includes(k)||document.hidden) return;
+    const b=document.createElement("button"), c=mkcv(k,innerWidth<640?3.5:4), fly=BEASTS[k][2], r=Math.random()<.5;
+    b.className="beast"; b.type="button"; b.dataset.k=k; b.setAttribute("aria-label",L("зверёк: ","creature: ")+L(BEASTS[k][0],BEASTS[k][1])); b.appendChild(c); document.body.appendChild(b);
+    beast={b,k,fly,d:r?1:-1,x:CALM?innerWidth*.5:r?-60:innerWidth+10,y:0,t:0,stop:0};
+    b.addEventListener("click",()=>{ const q=b.getBoundingClientRect(); window.FXX&&FXX.burst(q.left+24,q.top+20,30); [523,659,880].forEach((f,i)=>setTimeout(()=>beep(f,.14,"square",.06),i*70));
+      const n=L(BEASTS[k][0],BEASTS[k][1]); drop(); gain("be",k,n+L(" теперь живёт у вас"," lives with you now"),L("ЖИВНОСТЬ ","CREATURE ")+(G().be.length+1)+" / 8"); off(); });
+    if(!beastSeen){ beastSeen=true; wickSay(L("Смотрите, кто пришёл! Поймайте, пока не ушёл.","Look who is here! Catch it before it leaves.")); }
+    step(0);
+  }
+  let beastSeen=false;
+  function drop(){ if(beast){ beast.b.remove(); beast=null; wait=260; } }
+  function step(dt){
+    const q=beast; if(!q) return; q.t+=dt;
+    if(!CALM){ if(q.stop>0) q.stop-=dt; else { q.x+=q.d*dt*1.5; if(Math.random()<.006*dt&&q.x>40&&q.x<innerWidth-90) q.stop=55+Math.random()*60; } }
+    const y=q.fly?innerHeight*.42+Math.sin(q.t/26)*70:innerHeight-58-(q.stop>0?0:Math.abs(Math.sin(q.t/7))*9);
+    q.b.style.transform="translate("+q.x+"px,"+y+"px)"; q.b.firstChild.style.transform="scaleX("+(q.d>0?-1:1)+") scaleY("+(q.fly?1-.22*Math.abs(Math.sin(q.t/5)):1)+")";
+    if(q.x<-80||q.x>innerWidth+40) drop();
+  }
+  document.addEventListener("worldchange",()=>{ drop(); wait=90; off(); const k=world(); pooladd("world:"+k);
+    if(WORLDS.every(v=>PROFILE.pool.includes("world:"+v[0]))) mark("world"); });
+
+  /* ---- общий ход: тридцать раз в секунду ---- */
+  let last=0, spoke=0;
+  function tick(t){
+    requestAnimationFrame(tick);
+    if(t-last<33||document.hidden) return; const dt=Math.min(3,(t-last)/33); last=t;
+    if(document.body.classList.contains("wl-open")) return;
+    if(!beast&&(wait-=dt)<0){ call(); wait=300; } step(dt);
+    if(PROFILE.wickoff) return;
+    /* искра рядом: идёт к ней и показывает */
+    let near=null; for(const k in live){ const r=live[k].getBoundingClientRect(); if(r.top>40&&r.bottom<innerHeight-20) near=r; }
+    sleepy+=dt;
+    if(near){ tx=Math.max(lo(),Math.min(hi(),near.left-W/2+19)); if(t-spoke>45000&&Math.abs(tx-x)<6){ spoke=t; wickSay(L("Блестит! Совсем рядом.","It glitters! Very close.")); } }
+    else if(rest>0) rest-=dt;
+    else if(sleepy<700&&Math.abs(tx-x)<4){ if(Math.random()<.35) tx=lo()+Math.random()*Math.max(0,hi()-lo()); rest=70+Math.random()*160; }
+    const go=tx-x, mv=CALM?0:Math.sign(go)*Math.min(Math.abs(go),2.1*dt*(Math.abs(go)>160?1.9:1));
+    x+=mv; x=Math.max(lo(),Math.min(hi(),x)); if(Math.abs(mv)>.2){ dir=Math.sign(mv); phase+=dt*.55; }
+    if(hop>0) hop=Math.max(0,hop-.07*dt);
+    const sl=sleepy>700&&!near, bob=Math.abs(mv)>.2?Math.abs(Math.sin(phase))*5:sl?Math.sin(t/900)*1.5:Math.sin(t/420)*1.2;
+    w.style.transform="translate("+x+"px,"+(innerHeight-H-bob-Math.sin(hop*Math.PI)*34)+"px)";
+    wc.style.transform="scaleX("+dir+") rotate("+(Math.abs(mv)>.2?Math.sin(phase)*5:0)+"deg) scaleY("+(sl?.9:1)+")"; wc.style.transformOrigin="50% 100%"; wc.style.opacity=sl?.75:1;
+    const ptx=x-dir*46; px+=(ptx-px)*.06*dt; const pf=pet.dataset.fly==="1";
+    pet.style.transform="translate("+(px+10)+"px,"+(innerHeight-(pf?64+Math.sin(t/300)*8:28)-(!pf&&Math.abs(ptx-px)>4?Math.abs(Math.sin(t/110))*6:0))+"px) scaleX("+(ptx>px?-1:1)+")";
+    if(say.classList.contains("on")) placeSay();
+  }
+  lay(); off(); renderKey();
+  if(CALM){ w.style.transform="translate("+x+"px,"+(innerHeight-H)+"px)"; addEventListener("resize",()=>{ x=Math.min(x,hi()); w.style.transform="translate("+x+"px,"+(innerHeight-H)+"px)"; }); }
+  requestAnimationFrame(tick);
+  document.addEventListener("langchange",()=>{ wl(); renderKey(); for(const k in live) live[k].setAttribute("aria-label",L("искра","spark")); say.classList.remove("on"); });
+  if(!G().hi){ setTimeout(()=>{ if(document.body.classList.contains("wl-open")||PROFILE.wickoff) return; G().hi=1; saveProfile();
+    wickSay(L("Свет в мастерской погас. Соберите десять искр, и дверь «ВЫХОД» откроется. Застрянете, нажмите на меня.","The lights in the workshop went out. Collect ten sparks and the EXIT door will open. Stuck? Press me."),11000); },900); }
+  window.PLAY={lay,show,call,drop,live,reset(){ for(const k in live){ live[k].remove(); delete live[k]; } kn=ro=0; drop(); lay(); off(); renderKey(); wlStars(); }};
+
+  /* ---- погода каждого стиля, рисует её тот же холст, что и светлячков ---- */
+  const SKY={neon:[26,-.6,7,"line","--cyan"],fantasy:[22,.35,-.9,"dot","--magenta"],frost:[46,.5,1.1,"dot","--text"],retro:[20,0,2.6,"glyph","--green"],
+    vapor:[18,.15,-.8,"ring","--magenta"],light:[16,.9,.7,"leaf","--gold"],paper:[16,.6,.8,"leaf","--dim"],custom:[24,.3,.6,"dot","--cyan"]};
+  let drops=[], sky=null;
+  function season(){ sky=SKY[world()]||SKY.neon; const n=innerWidth<640?sky[0]*.5|0:sky[0]; drops=Array.from({length:n},()=>[Math.random()*innerWidth,Math.random()*innerHeight,.5+Math.random(),Math.random()*6]); }
+  document.addEventListener("worldchange",season); addEventListener("resize",season); season();
+  window.FXW=function(c,D){
+    const col=cssv(sky[4]); c.strokeStyle=c.fillStyle=col; c.lineWidth=D;
+    for(const d of drops){ d[0]+=sky[1]*d[2]; d[1]+=sky[2]*d[2]; d[3]+=.05;
+      if(d[1]>innerHeight+12) d[1]=-10; if(d[1]<-12) d[1]=innerHeight+10; if(d[0]>innerWidth+12) d[0]=-10; if(d[0]<-12) d[0]=innerWidth+10;
+      const X=(d[0]+Math.sin(d[3])*6)*D, Y=d[1]*D, s=d[2]*D; c.globalAlpha=.16+d[2]*.14;
+      if(sky[3]==="line"){ c.beginPath(); c.moveTo(d[0]*D,Y); c.lineTo((d[0]-1.2)*D,Y+13*s); c.stroke(); }
+      else if(sky[3]==="ring"){ c.beginPath(); c.arc(X,Y,4*s,0,7); c.stroke(); }
+      else if(sky[3]==="glyph"){ c.font=11*D+"px monospace"; c.fillText((d[3]*4|0)%2?"1":"0",d[0]*D,Y); }
+      else if(sky[3]==="leaf"){ c.fillRect(X,Y,(2+4*Math.abs(Math.sin(d[3]*1.3)))*s,3*s); }
+      else c.fillRect(X,Y,2.4*s,2.4*s); }
+    c.globalAlpha=1;
+  };
+  /* ---- тихая музыка: только когда звук включён ---- */
+  const KEYS={neon:[220,262,330,392,440],fantasy:[147,175,220,233,294],frost:[440,523,659,784,880],retro:[262,330,392,523,330],vapor:[196,247,294,370,440],light:[330,392,494,587,659],paper:[294,349,440,523,587],custom:[262,311,392,466,523]};
+  (function song(){ setTimeout(song,900+Math.random()*1500); if(!PROFILE.snd||document.hidden||!AC) return; const k=KEYS[world()]||KEYS.neon, f=k[Math.random()*5|0];
+    beep(f,1.5,"sine",.028); if(Math.random()<.35) setTimeout(()=>beep(f*1.5,1.1,"sine",.016),260); })();
+});
+
+/* ---------- дверь ВЫХОД: конец пути ---------- */
+window.openDoor=function(){
+  if($("#out")) return; const g=G(), o=document.createElement("div"); o.id="out"; o.className="on"; o.setAttribute("role","dialog"); o.setAttribute("aria-modal","true"); o.setAttribute("aria-label",L("дверь открыта","the door is open"));
+  o.innerHTML='<canvas width="192" height="96" aria-hidden="true"></canvas><p></p><div class="wl-row"><a href="/zemli/">'+L("Выйти в «Отсечённые земли»","Step out into «Severed Lands»")+'</a><button type="button">'+L("Остаться в мастерской","Stay in the workshop")+"</button></div>";
+  document.body.appendChild(o);
+  const back=document.activeElement, c=o.querySelector("canvas"), x=c.getContext("2d"), p=o.querySelector("p"), names=["wick",...g.be], pics=names.map(n=>mkcv(n,1));
+  const lines=[L("Вы собрали весь свет, и мастерская снова работает.","You gathered all the light, and the workshop runs again."),L("Дверь, которая никогда не открывалась, скрипнула.","The door that never opened gives a creak."),L("За ней другая половина мира. Фитиль идёт первым.","Behind it is the other half of the world. Wick goes first.")];
+  let t0=0, line=-1, dead=false; const END=11000;
+  function close(){ if(dead) return; dead=true; o.remove(); removeEventListener("keydown",key,true); back&&back.focus&&back.focus(); window.wickSay&&wickSay(L("Остаёмся! Дверь теперь всегда открыта.","We are staying! The door is always open now.")); }
+  function key(e){ if(e.key==="Escape"){ e.stopPropagation(); close(); } else if(e.key==="Tab"){ const a=o.querySelector("a"), b=o.querySelector("button"); e.preventDefault(); (document.activeElement===a?b:a).focus(); } }
+  addEventListener("keydown",key,true); o.querySelector("button").addEventListener("click",close); o.querySelector("a").focus();
+  function frame(t){
+    if(dead) return; if(!t0) t0=t; const q=CALM?END*.55:Math.min(END,t-t0), n=Math.min(2,q/3000|0); if(n!==line){ line=n; p.textContent=CALM?lines.join(" "):lines[n]; }
+    const lit=Math.min(10,q/260|0), open=Math.max(0,Math.min(1,(q-3000)/1400));
+    x.fillStyle="#0c0f1a"; x.fillRect(0,0,192,96); x.fillStyle="#1a1f33"; x.fillRect(0,0,192,70); x.fillStyle="#252b45"; for(let i=0;i<192;i+=16) x.fillRect(i,(i/16%2)*4+8,15,1),x.fillRect(i+6,38+(i/16%2)*5,11,1);
+    x.fillStyle="#3a2c22"; x.fillRect(0,76,192,20); x.fillStyle="#4d3b2c"; for(let i=0;i<192;i+=24) x.fillRect(i,76,22,2);
+    for(let i=0;i<5;i++){ const X=8+i*27; x.fillStyle="#5a4532"; x.fillRect(X,58,20,3); x.fillRect(X+1,61,2,15); x.fillRect(X+17,61,2,15); x.fillStyle=lit>i*2?["#4de3e3","#e35fd0","#ffd36b","#7be38a","#8fb4ff"][i]:"#2a3048"; x.fillRect(X+5,48,10,9); x.fillStyle="#0c0f1a"; x.fillRect(X+6,49,8,1); }
+    for(let i=0;i<10;i++){ const X=10+i*14; x.fillStyle="#39415f"; x.fillRect(X,0,1,12); if(i<lit){ x.globalAlpha=.10+.03*Math.sin(t/300+i); x.fillStyle="#ffd36b"; x.beginPath(); x.moveTo(X,14); x.lineTo(X-13,76); x.lineTo(X+14,76); x.fill(); x.globalAlpha=1; } x.fillStyle=i<lit?"#ffe9a8":"#4a5068"; x.fillRect(X-1,12,3,4); }
+    x.fillStyle="#6a5038"; x.fillRect(154,34,30,42); x.fillStyle="#101a24"; x.fillRect(157,37,24,39);
+    if(open>0){ x.save(); x.beginPath(); x.rect(157,37,24*open,39); x.clip(); x.fillStyle="#a8638d"; x.fillRect(157,37,24,17); x.fillStyle="#fff2d8"; x.fillRect(170,40,6,6); x.fillStyle="#2a1b35"; x.fillRect(162,47,5,7); x.fillRect(157,51,24,4); x.fillStyle="#8ff5c8"; x.fillRect(157,56+Math.round(Math.sin(t/200)),24,2); x.fillStyle="#17565c"; x.fillRect(157,59,24,17); x.restore();
+      x.globalAlpha=.16*open; x.fillStyle="#8ff5c8"; x.beginPath(); x.moveTo(157,76); x.lineTo(181,76); x.lineTo(165,96); x.lineTo(112,96); x.fill(); x.globalAlpha=1; }
+    x.fillStyle="#8a6a48"; x.fillRect(157+24*open,37,24*(1-open),39);
+    pics.forEach((im,i)=>{ const X=-18-i*15+(Math.max(0,q-1500)/1000)*24; if(X>163) return; const fly=i&&BEASTS[names[i]][2], Y=(fly?56:81-im.height)-Math.abs(Math.sin(t/130+i))*(fly?5:2);
+      x.save(); x.translate(Math.round(X+im.width/2),Math.round(Y)); x.scale(i?-1:1,1); x.globalAlpha=X>154?Math.max(0,(163-X)/9):1; x.drawImage(im,-Math.round(im.width/2),0); x.restore(); });
+    if(!CALM) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  if(PROFILE.snd) [392,440,523,587,659,587,659,784].forEach((f,i)=>setTimeout(()=>dead||beep(f,.6,"triangle",.1),i*380));
+  if(!g.end){ g.end=1; saveProfile(); mark("out"); }
+};
+window.KEYOK=true;
 
 /* ---------- запуск языкового слоя ---------- */
 (function(){

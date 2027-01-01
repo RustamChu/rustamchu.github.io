@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Рустам Чучуев: игры и сайты</title>
-<meta name="description" content="Автор пиксельного рогалика «Отсечённые земли» для Android: 25 этажей, живой город и 13 концовок. Гайд по игре и лаборатория веб-прототипов.">
+<meta name="description" content="Автор пиксельного рогалика «Отсечённые земли» для Android: 25 этажей, живой город и 13 концовок. Гайд по игре и мастерская, которую можно пройти в браузере.">
 <link rel="canonical" href="https://rustamchu.ru/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
@@ -25,13 +25,12 @@
 #made ul{list-style:none;margin:0;padding:0;display:grid}#made li{padding:16px 0;border-bottom:1px solid var(--line)}#made li b{display:block;font:400 21px/1.2 Pix,sans-serif;color:var(--glow);margin-bottom:4px}
 #two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,48px)}#two img{width:100%;height:auto;image-rendering:pixelated}#two figcaption{padding-top:8px;color:var(--dim);font-size:15px}#two figure{margin:0}
 #lab{background:#e8714e;color:#1f0f09}#lab .btn{background:#1f0f09;color:#fff}#lab .split{align-items:center}
-#lab ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
-#lab li{background:#1f0f09;color:#ffe3d6;padding:15px 13px;font:400 19px/1.1 Pix,sans-serif}
-@media(max-width:700px){#two{grid-template-columns:minmax(0,1fr)}#lab li{font-size:17px}}
+#room{display:block}#room canvas{width:100%;display:block;image-rendering:pixelated}
+@media(max-width:700px){#two{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<nav class="top"><div class="in"><a href="/"><b>Рустам Чучуев</b></a><a href="/zemli/">Игра</a><a href="/guide/">Гайд</a><a href="#lab">Лаборатория</a><a href="#links">Связь</a></div></nav>
+<nav class="top"><div class="in"><a href="/"><b>Рустам Чучуев</b></a><a href="/zemli/">Игра</a><a href="/guide/">Гайд</a><a href="#lab">Мастерская</a><a href="#links">Связь</a></div></nav>
 
 <script>if(new URLSearchParams(location.search).get('lang')==='en')location.replace('/lab/?lang=en')</script>
 <header id="who"><div class="in">
@@ -76,11 +75,12 @@
 
 <section class="band" id="lab"><div class="in split">
   <div class="stackv">
-    <h2>Веб-лаборатория</h2>
-    <p>Шестнадцать рабочих прототипов на одной странице, без библиотек. У неё восемь стилей, своя консоль и звук, который рождается прямо в браузере. Всё можно открыть и потрогать.</p>
-    <a class="btn" href="/lab/">Зайти в лабораторию</a>
+    <h2>Мастерская, которую можно пройти</h2>
+    <p>Мой прежний сайт теперь игра в браузере. Свет в нём погас. Соберите десять искр, поймайте зверьков восьми стилей, сделайте дела на стендах, и дверь «ВЫХОД» откроется.</p>
+    <p id="saved" hidden></p>
+    <a class="btn" href="/lab/" id="golab">Войти в мастерскую</a>
   </div>
-  <ul><li>Магазин с корзиной</li><li>Дашборд</li><li>Канбан</li><li>Планировщик</li><li>Синтезатор</li><li>Осциллограф</li><li>Генератор палитр</li><li>Markdown-редактор</li></ul>
+  <a href="/lab/" id="room" aria-label="Войти в мастерскую"><canvas width="176" height="92"></canvas></a>
 </div></section>
 
 <section class="band mint" id="links"><div class="in">
@@ -89,6 +89,33 @@
 </div></section>
 <footer><div class="in"><p>Рустам Чучуев, 2027</p><p>Игра сделана на открытом коде <a href="https://github.com/00-Evan/shattered-pixel-dungeon">Shattered Pixel Dungeon</a> (Evan Debenham) и Pixel Dungeon (Oleg Dolya), лицензия GPL-3.0.</p></div></footer>
 <script src="/links.js"></script>
+<script>
+/* окно в мастерскую: те же фигурки, что в /lab/, и сохранённый там прогресс */
+{/* фигурки: строка это ряд точек, буква это цвет стиля */
+const SPR={
+ wick:["....bbbb.....","...bbbbbb....","...bffffb....","...bfkfkb....","...bffffb....","..baaaaaab...",".aaaaaaaaaw..",".aaaaaaa..w..",".f.aaaa.fwww.","...aaaa..wgw.","...aaaa..ggg.","...d..d..wgw.","..dd..dd....."],
+ neon:["a...a......","aaaaa.....a","akaka.....a","aaaaa....a.",".aaaaaaaaa.","..aaaaaaa..","..aaaaaaa..","..a.a..a.a."],
+ fantasy:["b....b....b","bb..bbb..bb","bbbbbbbbbbb","bbbbgbgbbbb",".bb.bbb.bb.","..b..b..b.."],
+ frost:["t...t......","ttttt....t.","tkttk...ttt",".tttt..aatt","..ttttttat.","..tttttt...","..t.t.t.t.."],
+ retro:["....g......","....d......","..nnnnnnn..","..nknnnkn..","..nnnnnnn..",".n.ggggg.n.","...nnnnn...","...n...n..."],
+ vapor:["...bbbbb...","..bbabbab..",".bbbbbbbbb.",".bkbbbbbkb.","..b.b.b.b..","..b.b.b.b..","...b.b.b..."],
+ light:[".gg.....gg.","gbbg.k.gbbg","gbbggkggbbg",".ggggkgggg.","..gg.k.gg..",".gbg.k.gbg.","..g.....g.."],
+ paper:[".....t.....","....tt.....","t...ttt....","tt.tttt..tt",".ttttttttt.","..ttttttt..","....tt....."],
+ custom:["...aaaaa...","..aaaaaaa..",".abababakaa","aaabababaaa","a.aaaaaaa.g","a..a...a...","aaaa...aa.."]};
+const c=document.querySelector('#room canvas'),x=c.getContext('2d'),C={a:'#4de3e3',b:'#ef5a8c',g:'#ffc84a',n:'#72e0a0',t:'#eef3ff',d:'#8f9ab8',w:'#8f9ab8',f:'#e8b890',k:'#15121c'};
+let g={};try{g=(JSON.parse(localStorage.getItem('rustamchu_profile')||'{}').g)||{}}catch(e){}
+const n=k=>Array.isArray(g[k])?g[k].length:0,sp=n('sp');
+if(sp+n('be')+n('tk')){const p=document.getElementById('saved');p.hidden=false;p.textContent='У вас собрано: искры '+sp+' из 10, зверьки '+n('be')+' из 8, дела '+n('tk')+' из 16.';document.getElementById('golab').textContent=g.end?'Вернуться в мастерскую':'Продолжить'}
+const who=['wick',...(n('be')?g.be:['neon','fantasy','retro'])].filter(k=>SPR[k]).slice(0,5);
+const draw=(m,X,Y,flip)=>m.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]!=='.'){x.fillStyle=C[r[i]];x.fillRect(X+(flip?r.length-1-i:i),Y+j,1,1)}});
+function frame(t){x.fillStyle='#141829';x.fillRect(0,0,176,92);x.fillStyle='#1f2640';for(let i=0;i<176;i+=16){x.fillRect(i,18+i/16%2*5,13,1);x.fillRect(i+5,44+i/16%2*5,11,1)}
+x.fillStyle='#3a2c22';x.fillRect(0,76,176,16);x.fillStyle='#4d3b2c';for(let i=0;i<176;i+=24)x.fillRect(i,76,22,2);
+for(let i=0;i<10;i++){const X=9+i*14,on=i<Math.max(sp,1);x.fillStyle='#39415f';x.fillRect(X,0,1,10);if(on){x.globalAlpha=.13+.03*Math.sin(t/300+i);x.fillStyle='#ffd36b';x.beginPath();x.moveTo(X,13);x.lineTo(X-12,76);x.lineTo(X+13,76);x.fill();x.globalAlpha=1}x.fillStyle=on?'#ffe9a8':'#4a5068';x.fillRect(X-1,10,3,4)}
+for(let i=0;i<4;i++){const X=8+i*33;x.fillStyle='#5a4532';x.fillRect(X,58,20,3);x.fillRect(X+1,61,2,15);x.fillRect(X+17,61,2,15);x.fillStyle=i<n('tk')/4?C['abgn'[i]]:'#2a3048';x.fillRect(X+5,48,10,9)}
+x.fillStyle='#6a5038';x.fillRect(146,34,26,42);x.fillStyle=g.end?'#8ff5c8':'#8a6a48';x.fillRect(149,37,20,39);if(!g.end){x.fillStyle='#ffc84a';x.fillRect(165,57,2,3)}
+who.forEach((k,i)=>{const per=230,q=(t/55+900-i*17)%per,back=q>per/2,X=Math.round((back?per-q:q)*1.05)+4,m=SPR[k],fly=/fantasy|vapor|light|paper/.test(k),Y=Math.round((fly?50:82-m.length)-Math.abs(Math.sin(t/130+i))*(fly?6:2));draw(m,X,Y,k==='wick'?back:!back)})}
+frame(1200);if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let seen=true;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(c);setInterval(()=>{if(seen&&!document.hidden)frame(performance.now())},50)}}
+</script>
 <script>showLinks();if('serviceWorker'in navigator&&location.hostname.endsWith('rustamchu.ru'))navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>
 </body>
 </html>
