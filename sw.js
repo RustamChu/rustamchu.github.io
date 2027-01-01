@@ -3,12 +3,12 @@
    - навигация (index): network-first — публикации видны сразу, офлайн отдаём кэш;
    - статика с этого origin: stale-while-revalidate — повторные заходы
      мгновенны и тихо обновляются в фоне. Версия кэша = штамп сборки. */
-const VERSION = "20.09-1323";
+const VERSION = "01.01-1520";
 const CACHE = "rustamchu-" + VERSION;
 
 self.addEventListener("install", e => {
   e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(["/", "404.html"]).catch(() => {}))
+    caches.open(CACHE).then(c => c.addAll(["/", "/guide/", "/site.css", "/links.js", "/art.js", "404.html"]).catch(() => {}))
       .then(() => self.skipWaiting())
   );
 });
@@ -27,7 +27,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // чужие домены не трогаем
 
-  if (req.mode === "navigate") {
+  if (req.mode === "navigate" || url.pathname === "/links.js") { // ссылки всегда свежие
     e.respondWith(
       fetch(req)
         .then(res => {

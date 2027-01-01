@@ -1,14 +1,14 @@
 {
- "name": "Рустам Чучуев — портфолио",
- "short_name": "RUSTAM.CHU",
- "description": "Живое портфолио: шестнадцать демо-стендов, восемь стилей, консоль, палитра команд и версия на двух языках.",
+ "name": "Отсечённые земли и работы Рустама Чучуева",
+ "short_name": "Отсечённые земли",
+ "description": "Пиксельный рогалик «Отсечённые земли», гайд по нему и веб-лаборатория.",
  "lang": "ru",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
  "orientation": "any",
- "background_color": "#0a0d1a",
- "theme_color": "#0a0d1a",
+ "background_color": "#101816",
+ "theme_color": "#101816",
  "icons": [
   {
    "src": "icon-192.png",

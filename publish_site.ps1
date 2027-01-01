@@ -48,8 +48,13 @@ if ((Test-Path $qa) -and (Test-Path $serve) -and $node -and (Test-Path $pw)) {
     Write-Host "Прогоняю регресс..." -ForegroundColor Cyan
     $srv = Start-Process -FilePath $node.Source -ArgumentList @("`"$serve`"", "`"$PSScriptRoot`"", "8899") -PassThru -WindowStyle Hidden
     Start-Sleep -Seconds 2
-    & $node.Source "$qa"
+    $env:BASE = "http://127.0.0.1:8899/"
+    & $node.Source (Join-Path $root "qa\pages.js")
     $testCode = $LASTEXITCODE
+    $env:BASE = "http://127.0.0.1:8899/lab/"
+    & $node.Source "$qa"
+    if ($LASTEXITCODE -ne 0) { $testCode = $LASTEXITCODE }
+    $env:BASE = $null
     if ($srv -and -not $srv.HasExited) { Stop-Process -Id $srv.Id -Force -ErrorAction SilentlyContinue }
     if ($testCode -ne 0) {
         Write-Host ""
