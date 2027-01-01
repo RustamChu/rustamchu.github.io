@@ -11,19 +11,18 @@
 <meta property="og:url" content="https://rustamchu.ru/zemli/">
 <meta property="og:title" content="Отсечённые земли: пиксельный рогалик для Android">
 <meta property="og:description" content="Семь дней внизу, месяц в городе, и у каждого места тайна. Пошаговый рогалик: 25 этажей, 15 народов, 13 концовок. Без интернета, рекламы и покупок.">
-<meta property="og:image" content="https://rustamchu.ru/og.png">
+<meta property="og:image" content="https://rustamchu.ru/img/og-zemli.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#101816">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon-192.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/zemli/icon-192.png">
+<link rel="apple-touch-icon" href="/zemli/apple-touch-icon.png">
 <link rel="stylesheet" href="/site.css">
 <style>
 #top .in{padding-block:clamp(26px,4vw,48px)}#top{background:var(--deep)}#top p{font-size:19px}
-.month{display:flex;margin:clamp(32px,5vw,52px) 0 14px;font-weight:650;color:#17211e}.month div{padding:16px;background:var(--clay)}.month div+div{background:var(--glow)}
+.month{display:flex;margin:clamp(32px,5vw,52px) 0 14px;font-weight:650;color:#17211e}.month div:first-child{border-radius:14px 0 0 14px}.month div:last-child{border-radius:0 14px 14px 0}.month div{padding:16px;background:var(--clay)}.month div+div{background:var(--glow)}
 #shots{display:grid;grid-auto-flow:column;grid-auto-columns:min(86vw,860px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px max(20px,calc((100vw - 1200px)/2)) 14px;scrollbar-color:var(--line) transparent}
-#shots figure{margin:0;scroll-snap-align:center}#shots img{width:100%;height:auto;image-rendering:pixelated}#shots figcaption{padding-top:10px;color:var(--dim)}
-.cut{position:relative;max-width:520px;width:100%}.cut span{position:absolute;left:10px;background:#101816d9;padding:2px 9px;font-size:14px;line-height:1.5}
+#shots figure{margin:0;scroll-snap-align:center}#shots img{border-radius:14px;width:100%;height:auto;image-rendering:pixelated}#shots figcaption{padding-top:10px;color:var(--dim)}
+#cut{border-radius:14px}.cut{position:relative;max-width:520px;width:100%}.cut span{position:absolute;left:10px;background:#101816d9;padding:2px 9px;border-radius:7px;font-size:14px;line-height:1.5}
 #down dl,#press dl{margin:0}#down dt{font:400 21px/1.2 Pix,sans-serif;color:var(--glow)}#down dd{margin:4px 0 20px}
 #press dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 22px}#press dt,#press dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}#press dt{color:var(--dim)}
 #press{background:var(--deep)}
@@ -31,7 +30,7 @@
 </style>
 </head>
 <body>
-<nav class="top"><div class="in"><a href="/zemli/" aria-current="page"><b>Отсечённые земли</b></a><a href="/guide/">Гайд</a><a href="/links/">Новости</a><a href="/">Автор</a></div></nav>
+<nav class="top"><div class="in"><a class="home" href="/" aria-label="RUSTAM.CHU, портфолио автора"><svg class="tamga" viewBox="-2 -4 133 112" aria-hidden="true"><g fill="none" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="6"><path stroke="#4de3e3" d="M36 7L15 30L36 53L57 30Z M0 63H72 M36 53V104"/><path stroke="#ffc94d" d="M92 2L118 21L94 38L120 51 M120 51C100 41 88 52 88 71C88 102 114 106 125 87"/></g></svg>RUSTAM<i>.CHU</i></a><a class="name" href="/zemli/" aria-current="page">Отсечённые земли</a><a href="/guide/">Гайд</a><a href="/links/">Новости</a></div></nav>
 
 <header id="top"><div class="hero"><picture><source media="(max-width:700px)" srcset="/img/cover-tall.webp"><img src="/img/cover.webp" width="1280" height="720" alt="Заставка игры: город Кромарн под луной, а под ним зелёная линия разреза и отсечённые земли"></picture></div><div class="in split">
   <div class="stackv"><h1 style="font-size:clamp(32px,4.4vw,54px)">Отсечённые земли</h1>
@@ -83,7 +82,7 @@
 </div></section>
 
 <section class="band mint" id="links"><div class="in"><h2>Где следить за игрой</h2><div id="list"></div><p id="meta" style="margin-top:16px;font-size:14px" hidden>* Instagram принадлежит компании Meta, которая признана в России экстремистской организацией и запрещена.</p></div></section>
-<footer><div class="in"><p>Игра сделана на открытом коде <a href="https://github.com/00-Evan/shattered-pixel-dungeon">Shattered Pixel Dungeon</a> (Evan Debenham) и Pixel Dungeon (Oleg Dolya), лицензия GPL-3.0.</p><p><a href="/politika/">Политика конфиденциальности</a></p></div></footer>
+<footer><div class="in"><p><a href="/">Рустам Чучуев: портфолио</a>. Эта игра одна из работ автора.</p><p>Игра сделана на открытом коде <a href="https://github.com/00-Evan/shattered-pixel-dungeon">Shattered Pixel Dungeon</a> (Evan Debenham) и Pixel Dungeon (Oleg Dolya), лицензия GPL-3.0.</p><p><a href="/politika/">Политика конфиденциальности</a></p></div></footer>
 <script src="/links.js"></script><script src="/art.js"></script>
 <script>{const c=document.getElementById("cut");let t=0;ART.scene(c,t);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{if(!document.hidden)ART.scene(c,++t)},900);document.getElementById("tags").innerHTML=["Кромарн",...ART.P.map(p=>p.n)].map((n,i)=>`<span style="top:${i?(112+(i-1)*53)/3.72:2}%">${n}</span>`).join("")}</script>
 <script>showLinks();if('serviceWorker'in navigator&&location.hostname.endsWith('rustamchu.ru'))navigator.serviceWorker.register('/sw.js').catch(()=>{})</script>

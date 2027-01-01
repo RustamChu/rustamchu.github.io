@@ -1,6 +1,6 @@
 ﻿# ==============================================================
 #  СБОРКА САЙТА (запускается сама из publish_site.ps1)
-#   1) штамп версии в шапке лаборатории lab\index.html
+#   1) штамп версии в шапке главной index.html, туда же рисунки из art.js
 #   2) VERSION в sw.js  -> кэш инвалидируется сам
 #  Карточка соцсетей og.png готовая, при сборке не меняется
 #  Ноль внешних зависимостей: только .NET, который уже есть в Windows.
@@ -15,9 +15,13 @@ $ver   = $now.ToString("dd.MM-HHmm")
 $utf8  = New-Object System.Text.UTF8Encoding($false)
 
 # ---------- 1. штамп в шапке ----------
-$idxPath = Join-Path $PSScriptRoot "lab\index.html"
+$idxPath = Join-Path $PSScriptRoot "index.html"
 $idx = [System.IO.File]::ReadAllText($idxPath, $utf8)
 $idx = [regex]::Replace($idx, '(?<=id="bstamp"[^>]*>)[^<]*', $stamp)
+$art = [System.IO.File]::ReadAllText((Join-Path $PSScriptRoot "art.js"), $utf8).TrimEnd()
+$a = $idx.IndexOf("/*ART*/"); $b = $idx.IndexOf("/*ART-END*/")
+if ($a -lt 0 -or $b -lt $a) { throw "в index.html нет меток ART" }
+$idx = $idx.Substring(0, $a) + "/*ART*/`n" + $art + "`n" + $idx.Substring($b)
 [System.IO.File]::WriteAllText($idxPath, $idx, $utf8)
 Write-Host "  штамп:  $stamp" -ForegroundColor DarkGray
 

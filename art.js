@@ -1,4 +1,5 @@
-/* Пиксельные картинки сайта рисует код. paint(ctx, край, x, y, w, h), scene(canvas) */
+/* Пиксельные картинки сайта рисует код. paint(ctx, край, x, y, w, h), scene(canvas, такт, без героя), hero(ctx, высота).
+   Этот же файл вписан в главную между метками ART: вписывает build_site.ps1 */
 {
 const P=[
  {n:'Пограничье',rock:'#3a4630',dark:'#2c3626',cav:'#6f8a78',far:'#86a08c',edge:'#a5b96a'},
@@ -45,7 +46,9 @@ function paint(g,i,x0,y0,w,h){
   const ex=w*.66,ey=h*.58;r(ex-7,ey-3,15,7,'#d9d3ee');r(ex-9,ey-1,19,3,'#d9d3ee');r(ex-2,ey-3,5,7,'#b5413c');r(ex,ey-1,1,3,'#15121b')
  }
  g.restore()}
-function scene(c,t){
+function hero(g,hy){const r=(x,y,a,b,q)=>{g.fillStyle=q;g.fillRect(x,y,a,b)};hy=Math.round(hy);
+ r(131,104,1,hy-104,'#2a201a');r(129,hy,6,8,'#a4492f');r(130,hy-5,4,5,'#f0c9a0');r(129,hy-6,6,2,'#3a2418');r(129,hy+8,2,4,'#2a201a');r(133,hy+8,2,4,'#2a201a');r(136,hy+2,3,4,F);r(137,hy+3,1,2,'#fff6d6')}
+function scene(c,t,empty){
  const W=c.width=264,H=c.height=372,g=c.getContext('2d'),R=rnd(7),r=(x,y,a,b,q)=>{g.fillStyle=q;g.fillRect(Math.round(x),Math.round(y),Math.round(a),Math.round(b))};
  ['#8fa39c','#9aaea5','#a8bbaf','#b9c9ba','#c9d5c4'].forEach((q,i)=>r(0,i*21,W,22,q));
  for(let k=0;k<90;k++)r(R()*W,R()*96,6+R()*16,1,R()<.5?'#a3b5aa':'#bccbbd');
@@ -60,7 +63,7 @@ function scene(c,t){
  for(let y=104;y<H;y++){const w=10-(y-104)*.022;g.globalAlpha=.55;r(132-w/2,y,w,1,G);g.globalAlpha=.9;r(132-w/6,y,w/3+.5,1,'#f4fff2')}
  g.globalAlpha=1;
  for(let x=0;x<5;x++)r(119+x*6,101,3,8,'#d6dccb');r(117,99,31,3,'#eef3e4');
- const hy=182+(t%2);r(131,104,1,hy-104,'#2a201a');r(129,hy,6,8,'#a4492f');r(130,hy-5,4,5,'#f0c9a0');r(129,hy-6,6,2,'#3a2418');r(129,hy+8,2,4,'#2a201a');r(133,hy+8,2,4,'#2a201a');r(136,hy+2,3,4,F);r(137,hy+3,1,2,'#fff6d6');
+ if(!empty)hero(g,182+(t%2));
 }
-window.ART={paint,scene,P};
+window.ART={paint,scene,hero,P};
 }

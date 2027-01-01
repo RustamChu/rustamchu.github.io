@@ -53,7 +53,6 @@ if ((Test-Path $qa) -and (Test-Path $serve) -and $node -and (Test-Path $pw)) {
     $testCode = $LASTEXITCODE
     & $node.Source (Join-Path $root "qa\play.js")
     if ($LASTEXITCODE -ne 0) { $testCode = $LASTEXITCODE }
-    $env:BASE = "http://127.0.0.1:8899/lab/"
     & $node.Source "$qa"
     if ($LASTEXITCODE -ne 0) { $testCode = $LASTEXITCODE }
     $env:BASE = $null
