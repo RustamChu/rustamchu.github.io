@@ -3,6 +3,17 @@
   <url><loc>https://rustamchu.ru/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://rustamchu.ru/zemli/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://rustamchu.ru/guide/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://rustamchu.ru/guide/pervyj-spusk/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rustamchu.ru/guide/boj/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rustamchu.ru/guide/vragi/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rustamchu.ru/guide/veshchi/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rustamchu.ru/guide/narody/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rustamchu.ru/guide/geroi/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rustamchu.ru/guide/kraya/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rustamchu.ru/guide/gorod/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rustamchu.ru/guide/sobytiya/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rustamchu.ru/guide/medali/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rustamchu.ru/guide/gibel/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://rustamchu.ru/links/</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://rustamchu.ru/en/</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
   <url><loc>https://rustamchu.ru/politika/</loc><changefreq>weekly</changefreq><priority>0.2</priority></url>

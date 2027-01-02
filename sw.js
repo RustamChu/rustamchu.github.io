@@ -3,12 +3,12 @@
    - навигация (index): network-first — публикации видны сразу, офлайн отдаём кэш;
    - статика с этого origin: stale-while-revalidate — повторные заходы
      мгновенны и тихо обновляются в фоне. Версия кэша = штамп сборки. */
-const VERSION = "01.01-2121";
+const VERSION = "02.01-0808";
 const CACHE = "rustamchu-" + VERSION;
 
 self.addEventListener("install", e => {
   e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(["/", "/zemli/", "/guide/", "/site.css", "/links.js", "/art.js", "404.html"]).catch(() => {}))
+    caches.open(CACHE).then(c => c.addAll(["/","/zemli/","/guide/","/guide/pervyj-spusk/","/guide/boj/","/guide/vragi/","/guide/veshchi/","/guide/narody/","/guide/geroi/","/guide/kraya/","/guide/gorod/","/guide/sobytiya/","/guide/medali/","/guide/gibel/","/guide/wiki.css?b51927","/guide/wiki.js?7b6a39","/guide/wiki.png?e2caf0","/guide/poisk.js?d1a170","/site.css","/links.js","/art.js","404.html"]).catch(() => {}))
       .then(() => self.skipWaiting())
   );
 });
